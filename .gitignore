@@ -39,6 +39,4 @@ export_credentials.cfg
 *.provisionprofile
 
 # local md files
-CPP_PROJECT_GUIDE.md
-DEVELOPMENT_WALKTHROUGH.md
-GAME_DESIGN.md
+docs

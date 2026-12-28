@@ -22,7 +22,7 @@ mesh = SubResource("BoxMesh_qqvcy")
 transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 0, 6, 9)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1332993937]
-transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 1.42, 6, 9.098)
+transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 1.2457354, 6, 5.798615)
 
 [node name="GroundCollider" type="StaticBody3D" parent="." unique_id=1005739587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -30,8 +30,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollider" unique_id=81833917]
 shape = SubResource("BoxShape3D_61mcb")
 
-[node name="Player" type="PlayerController" parent="." unique_id=468436465]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.265)
+[node name="Player" type="PlayerController" parent="." unique_id=1997236619]
+transform = Transform3D(-0.9999999, 0, 1.5099579e-07, 0, 1, 0, -1.5099579e-07, 0, -0.9999999, -0.17426457, 0, 0.9656158)
 
 [node name="Knight" parent="Player" unique_id=1858007190 instance=ExtResource("1_macrm")]
 

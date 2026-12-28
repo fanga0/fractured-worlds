@@ -12,11 +12,17 @@ namespace fractured_worlds
     void PlayerController::_ready()
     {
         camera_ = get_node<godot::Camera3D>("../Camera3D");
-        if (camera_ == nullptr)
+        animation_player_ = get_node<godot::AnimationPlayer>("Knight/AnimationPlayer");
+
+        if (animation_player_ != nullptr)
         {
-            return;
+            animation_player_->play(godot::StringName{"Idle"});
         }
-        camera_offset_ = camera_->get_global_position() - get_global_position();
+        if (camera_ != nullptr)
+        {
+            // setup camera to initial position
+            camera_offset_ = camera_->get_global_position() - get_global_position();
+        }
     }
 
     void PlayerController::_physics_process(double delta)
@@ -29,8 +35,10 @@ namespace fractured_worlds
                 godot::StringName{"ui_up"},
                 godot::StringName{"ui_down"});
 
+        const bool is_moving = !direction.is_zero_approx();
+
         // turn towards its movement direction
-        if (!direction.is_zero_approx())
+        if (is_moving)
         {
             const float angle = std::atan2(direction.x, direction.y);
             set_rotation(godot::Vector3{0.0F, angle, 0.0F});
@@ -49,7 +57,22 @@ namespace fractured_worlds
 
         set_velocity(velocity);
         move_and_slide();
+        update_animation(is_moving);
+        update_camera_position();
+    }
 
+    void PlayerController::update_animation(bool is_moving)
+    {
+        // check if character moving, then use running scene, else idle
+        const godot::StringName desired_animation = is_moving ? godot::StringName{"Running_A"} : godot::StringName{"Idle"};
+        if (animation_player_ != nullptr && animation_player_->get_current_animation() != desired_animation)
+        {
+            animation_player_->play(desired_animation);
+        }
+    }
+
+    void PlayerController::update_camera_position()
+    {
         if (camera_ != nullptr)
         {
             camera_->set_global_position(get_global_position() + camera_offset_);

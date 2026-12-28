@@ -8,7 +8,7 @@ namespace fractured_worlds
 {
     void PlayerController::_bind_methods() {}
 
-    void PlayerController::_physics_process(double)
+    void PlayerController::_physics_process(double delta)
     {
         // read horizontal direction
         const godot::Vector2 direction =
@@ -19,13 +19,17 @@ namespace fractured_worlds
                 godot::StringName{"ui_down"});
 
         constexpr float speed = 3.0F;
-        set_velocity(godot::Vector3{
-            // x
-            direction.x * speed,
-            // y
-            0.0F,
-            // z
-            direction.y * speed});
+        // add gravity
+        godot::Vector3 velocity = get_velocity();
+
+        velocity.x = direction.x * speed;
+        velocity.z = direction.y * speed;
+        if (!is_on_floor())
+        {
+            velocity += get_gravity() * static_cast<godot::real_t>(delta);
+        }
+
+        set_velocity(velocity);
         move_and_slide();
     }
 }

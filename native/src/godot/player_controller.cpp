@@ -3,6 +3,7 @@
 #include <godot_cpp/variant/string_name.hpp>
 #include <godot_cpp/variant/vector3.hpp>
 #include <godot_cpp/variant/vector2.hpp>
+#include <cmath>
 
 namespace fractured_worlds
 {
@@ -27,6 +28,13 @@ namespace fractured_worlds
                 godot::StringName{"ui_right"},
                 godot::StringName{"ui_up"},
                 godot::StringName{"ui_down"});
+
+        // turn towards its movement direction
+        if (!direction.is_zero_approx())
+        {
+            const float angle = std::atan2(direction.x, direction.y);
+            set_rotation(godot::Vector3{0.0F, angle, 0.0F});
+        }
 
         constexpr float speed = 3.0F;
         // add gravity

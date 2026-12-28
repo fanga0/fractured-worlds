@@ -8,6 +8,7 @@ cxx_flags = [flag for flag in env["CXXFLAGS"] if not flag.startswith("-std=")]
 env.Replace(CXXFLAGS=cxx_flags + ["-std=c++20"])
 
 suffix = env["suffix"]
+library_extension = {"macos": ".dylib", "web": ".wasm"}[env["platform"]]
 build_dir = f"../build/native{suffix}"
 env.VariantDir(build_dir, "src", duplicate=False)
 
@@ -16,7 +17,7 @@ sources = [
     f"{build_dir}/godot/register_types.cpp",
 ]
 library = env.SharedLibrary(
-    target=f"../addons/fractured_worlds_native/bin/libfractured_worlds{suffix}.dylib",
+    target=f"../addons/fractured_worlds_native/bin/libfractured_worlds{suffix}{library_extension}",
     source=sources,
 )
 Default(library)

@@ -1,0 +1,39 @@
+# Godot import cache and generated translations.
+/.godot/
+*.translation
+
+# Build products and locally rebuilt Godot bindings.
+/build/*
+!/build/.gdignore
+/addons/fractured_worlds_native/bin/
+/native/third_party/godot-cpp/
+.sconsign.dblite*
+compile_commands.json
+
+# Local tooling and editor state.
+.DS_Store
+__pycache__/
+*.py[cod]
+/.venv/
+xcuserdata/
+*.xcuserstate
+
+# Export packages and debug symbols.
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+
+# Local credentials and signing files.
+.env
+.env.*
+!.env.example
+export_credentials.cfg
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.p8
+*.key
+*.mobileprovision
+*.provisionprofile

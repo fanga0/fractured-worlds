@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dsr21mr1phtmb"
+path="res://.godot/imported/shelf_B_small.obj-53eb4e72762893184f7bfd6399256680.mesh"
+
+[deps]
+
+files=["res://.godot/imported/shelf_B_small.obj-53eb4e72762893184f7bfd6399256680.mesh"]
+
+source_file="res://assets/KayKit-Furniture-Bits-1.0-96d5930a8dbdb363409bbc2d3341718b00e17c9c/addons/kaykit_furniture_bits/Assets/obj/shelf_B_small.obj"
+dest_files=["res://.godot/imported/shelf_B_small.obj-53eb4e72762893184f7bfd6399256680.mesh", "res://.godot/imported/shelf_B_small.obj-53eb4e72762893184f7bfd6399256680.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

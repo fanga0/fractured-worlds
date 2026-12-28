@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://djl2ninvot4uy"
+path="res://.godot/imported/hex_river_K.obj-62df7e8f8efc6f8c0c078b5975f25811.mesh"
+
+[deps]
+
+files=["res://.godot/imported/hex_river_K.obj-62df7e8f8efc6f8c0c078b5975f25811.mesh"]
+
+source_file="res://assets/KayKit-Medieval-Hexagon-Pack-1.0-84fa4e91af6a88989be7c99e0891cede11f2ca38/addons/kaykit_medieval_hexagon_pack/Assets/obj/tiles/rivers/hex_river_K.obj"
+dest_files=["res://.godot/imported/hex_river_K.obj-62df7e8f8efc6f8c0c078b5975f25811.mesh", "res://.godot/imported/hex_river_K.obj-62df7e8f8efc6f8c0c078b5975f25811.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

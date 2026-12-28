@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c317vgbyakv2n"]
+
+[node name="NativeProbe" type="NativeProbe" unique_id=1792966533]
+offset_right = 147.0
+offset_bottom = 23.0
+text = "Hello Godot World!"

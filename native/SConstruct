@@ -1,0 +1,22 @@
+bindings_env = SConscript(
+    "third_party/godot-cpp/SConstruct",
+    exports={"api_version": "4.8"},
+)
+env = bindings_env.Clone()
+
+cxx_flags = [flag for flag in env["CXXFLAGS"] if not flag.startswith("-std=")]
+env.Replace(CXXFLAGS=cxx_flags + ["-std=c++20"])
+
+suffix = env["suffix"]
+build_dir = f"../build/native{suffix}"
+env.VariantDir(build_dir, "src", duplicate=False)
+
+sources = [
+    f"{build_dir}/godot/native_probe.cpp",
+    f"{build_dir}/godot/register_types.cpp",
+]
+library = env.SharedLibrary(
+    target=f"../addons/fractured_worlds_native/bin/libfractured_worlds{suffix}.dylib",
+    source=sources,
+)
+Default(library)

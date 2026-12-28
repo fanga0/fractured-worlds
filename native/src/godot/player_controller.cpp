@@ -8,6 +8,16 @@ namespace fractured_worlds
 {
     void PlayerController::_bind_methods() {}
 
+    void PlayerController::_ready()
+    {
+        camera_ = get_node<godot::Camera3D>("../Camera3D");
+        if (camera_ == nullptr)
+        {
+            return;
+        }
+        camera_offset_ = camera_->get_global_position() - get_global_position();
+    }
+
     void PlayerController::_physics_process(double delta)
     {
         // read horizontal direction
@@ -31,5 +41,11 @@ namespace fractured_worlds
 
         set_velocity(velocity);
         move_and_slide();
+
+        if (camera_ != nullptr)
+        {
+            camera_->set_global_position(get_global_position() + camera_offset_);
+        }
     }
+
 }

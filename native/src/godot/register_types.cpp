@@ -1,4 +1,5 @@
 #include "native_probe.hpp"
+#include "player_controller.hpp"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/defs.hpp>
@@ -11,6 +12,7 @@ namespace
         if (level == godot::MODULE_INITIALIZATION_LEVEL_SCENE)
         {
             godot::ClassDB::register_class<fractured_worlds::NativeProbe>();
+            godot::ClassDB::register_class<fractured_worlds::PlayerController>();
         }
     }
 }

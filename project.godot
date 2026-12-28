@@ -10,6 +10,7 @@ config_version=5
 
 [application]
 
+run/main_scene="uid://c317vgbyakv2n"
 config/features=PackedStringArray("4.8")
 
 [display]

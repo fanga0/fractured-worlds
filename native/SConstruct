@@ -15,6 +15,7 @@ env.VariantDir(build_dir, "src", duplicate=False)
 sources = [
     f"{build_dir}/godot/native_probe.cpp",
     f"{build_dir}/godot/register_types.cpp",
+    f"{build_dir}/godot/player_controller.cpp",
 ]
 library = env.SharedLibrary(
     target=f"../addons/fractured_worlds_native/bin/libfractured_worlds{suffix}{library_extension}",

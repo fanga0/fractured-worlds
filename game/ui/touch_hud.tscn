@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://dito0baa37pvx"]
 
+[ext_resource type="Script" uid="uid://owegh2db648v" path="res://game/ui/touch_action_button.gd.gd" id="1_3qjcn"]
+
 [node name="TouchHud" type="Control" unique_id=703147348]
 layout_mode = 3
 anchors_preset = 15
@@ -22,3 +24,24 @@ grow_vertical = 0
 joystick_size = 160.0
 tip_size = 64.0
 deadzone_ratio = 0.15
+
+[node name="AttackButton" type="Button" parent="." unique_id=1863702852]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -200.0
+offset_right = -60.0
+offset_bottom = -60.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+action_mode = 0
+text = "Attack"
+script = ExtResource("1_3qjcn")
+
+[connection signal="button_down" from="AttackButton" to="AttackButton" method="_on_button_down"]
+[connection signal="button_up" from="AttackButton" to="AttackButton" method="_on_button_up"]

@@ -38,7 +38,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollider" unique_id=81833917]
 shape = SubResource("BoxShape3D_61mcb")
 
-[node name="Player" type="PlayerController" parent="." unique_id=1997236619]
+[node name="Player" type="PlayerController" parent="." unique_id=356222836]
 transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, -0.85948807, 0.00087041536, -1.424264)
 
 [node name="Knight" parent="Player" unique_id=1858007190 instance=ExtResource("1_macrm")]

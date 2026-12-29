@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://mns6qtm5t400"]
 
 [ext_resource type="PackedScene" uid="uid://bd43vrdkjcvqo" path="res://assets/KayKit-Character-Pack-Adventures-1.0-672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb" id="1_macrm"]
+[ext_resource type="PackedScene" uid="uid://dito0baa37pvx" path="res://game/ui/touch_hud.tscn" id="2_61mcb"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_qqvcy"]
 size = Vector3(16, 0.2, 16)
@@ -12,6 +13,13 @@ size = Vector3(16, 0.2, 16)
 radius = 0.35
 height = 1.6
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_macrm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6m5pg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_macrm"]
+material = SubResource("StandardMaterial3D_6m5pg")
+
 [node name="Node3D" type="Node3D" unique_id=1594323352]
 
 [node name="Ground" type="MeshInstance3D" parent="." unique_id=500829074]
@@ -22,7 +30,7 @@ mesh = SubResource("BoxMesh_qqvcy")
 transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 0, 6, 9)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1332993937]
-transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 1.2457354, 6, 5.798615)
+transform = Transform3D(1, 0, 0, 0, 0.8290376, 0.5591929, 0, -0.5591929, 0.8290376, 3.7201042, 6.000998, 1.8026984)
 
 [node name="GroundCollider" type="StaticBody3D" parent="." unique_id=1005739587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
@@ -31,10 +39,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape3D_61mcb")
 
 [node name="Player" type="PlayerController" parent="." unique_id=1997236619]
-transform = Transform3D(-0.9999999, 0, 1.5099579e-07, 0, 1, 0, -1.5099579e-07, 0, -0.9999999, -0.17426457, 0, 0.9656158)
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 2.3001041, 0.0009978518, -3.0303009)
 
 [node name="Knight" parent="Player" unique_id=1858007190 instance=ExtResource("1_macrm")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=243692449]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("CapsuleShape3D_macrm")
+
+[node name="Obstacle" type="StaticBody3D" parent="." unique_id=52321478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacle" unique_id=465189723]
+shape = SubResource("BoxShape3D_macrm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Obstacle" unique_id=48315709]
+mesh = SubResource("BoxMesh_macrm")
+
+[node name="TouchControls" type="CanvasLayer" parent="." unique_id=862140699]
+
+[node name="TouchHud" parent="TouchControls" unique_id=703147348 instance=ExtResource("2_61mcb")]

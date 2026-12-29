@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dito0baa37pvx"]
 
-[ext_resource type="Script" uid="uid://owegh2db648v" path="res://game/ui/touch_action_button.gd.gd" id="1_3qjcn"]
+[ext_resource type="Script" uid="uid://dfman74sqpu4b" path="res://game/ui/touch_action_button.gd" id="1_3qjcn"]
 
 [node name="TouchHud" type="Control" unique_id=703147348]
 layout_mode = 3
